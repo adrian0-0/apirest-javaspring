@@ -1,0 +1,19 @@
+services:
+  db:
+    image: mysql:9.1
+    container_name: rest_spring_boot
+    environment:
+      MYSQL_DATABASE: rest_spring_boot
+      MYSQL_ROOT_PASSWORD: root
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pmysql"]
+      timeout: 45s
+      interval: 10s
+      retries: 10
+    restart: always
+    volumes:
+      - ./scripts:/docker-entrypoint-initdb.d/
+    ports:
+      - '3307:3306'
